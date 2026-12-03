@@ -513,7 +513,7 @@ export default function OrganisationPage() {
           <TopNavigation />
         </div>
 
-        <div className="flex-1 px-4 pb-6 overflow-hidden">
+        <div className="flex-1 min-h-0 px-4 pb-6 overflow-y-auto">
           <Card>
             {/* Picker Header */}
             <div className="p-4 border-b flex items-center justify-between">
@@ -888,7 +888,7 @@ export default function OrganisationPage() {
             )}
 
             {/* Content */}
-            <CardContent className="flex-1 overflow-auto p-6">
+                <CardContent className="flex-1 p-6">
                 <div className="max-w-3xl">
                   {/* Subscription Tab */}
                   {settingsTab === "subscription" && (

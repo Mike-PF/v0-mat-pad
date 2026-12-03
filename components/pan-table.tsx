@@ -83,7 +83,7 @@ export function PanTable({
         </div>
       )}
 
-      <div className="w-full max-w-md overflow-hidden rounded-lg border border-slate-200">
+      <div className="relative w-full max-w-md overflow-hidden rounded-lg border border-slate-200">
         <table className="w-full text-sm">
           <caption className="sr-only">Published Admission Number by year group</caption>
           <thead className="bg-slate-50 text-xs text-slate-500">
