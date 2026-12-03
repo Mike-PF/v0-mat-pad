@@ -78,7 +78,6 @@ interface SchoolData {
   diocese?: string
   nurseryProvision?: string
   sixthFormProvision?: string
-  schoolPan?: string
   panByIntake?: PanByIntake
 }
 
@@ -1288,15 +1287,6 @@ export default function OrganisationPage() {
                                   </SelectContent>
                                 </Select>
                               </div>
-                              <div>
-                                <label className="text-xs text-slate-500 block mb-1">School PAN</label>
-                                <Input
-                                  value={(editingItem as SchoolData).schoolPan ?? ""}
-                                  onChange={(e) => setEditingItem({ ...editingItem, schoolPan: e.target.value })}
-                                  placeholder="e.g. 1080"
-                                  className="h-9"
-                                />
-                              </div>
                             </>
                           ) : (
                             <div className="col-span-2">
@@ -1426,10 +1416,6 @@ export default function OrganisationPage() {
                               <div>
                                 <span className="text-xs text-slate-500">Sixth Form Provision</span>
                                 <p className="text-sm text-slate-900">{(selectedData as SchoolData).sixthFormProvision ?? "—"}</p>
-                              </div>
-                              <div>
-                                <span className="text-xs text-slate-500">School PAN</span>
-                                <p className="text-sm text-slate-900">{(selectedData as SchoolData).schoolPan ?? "—"}</p>
                               </div>
                             </>
                           ) : (

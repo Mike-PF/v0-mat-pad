@@ -83,26 +83,27 @@ export function PanTable({
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200">
-        <table className="w-full min-w-[640px] text-center text-sm">
+      <div className="w-full max-w-md overflow-hidden rounded-lg border border-slate-200">
+        <table className="w-full text-sm">
           <caption className="sr-only">Published Admission Number by year group</caption>
-          <thead className="bg-slate-50">
+          <thead className="bg-slate-50 text-xs text-slate-500">
             <tr>
-              {columns.map((c) => (
-                <th key={c.label} scope="col" className="px-3 py-3 font-normal">
-                  <span className="block font-semibold text-slate-900">{c.label}</span>
-                  <span className="block text-xs text-slate-500">Joined {formatYear(c.intake)}</span>
-                </th>
-              ))}
-              <th scope="col" className="px-3 py-3 font-semibold text-slate-900">
-                Total
+              <th scope="col" className="px-4 py-2.5 text-left font-medium">
+                Year group
+              </th>
+              <th scope="col" className="w-32 px-4 py-2.5 text-right font-medium">
+                PAN
               </th>
             </tr>
           </thead>
           <tbody>
-            <tr className="border-t border-slate-200">
-              {columns.map((c) => (
-                <td key={c.label} className="px-3 py-3">
+            {columns.map((c) => (
+              <tr key={c.label} className="border-t border-slate-200">
+                <th scope="row" className="px-4 py-2.5 text-left font-normal">
+                  <span className="block font-medium text-slate-900">{c.label}</span>
+                  <span className="block text-xs text-slate-500">Joined {formatYear(c.intake)}</span>
+                </th>
+                <td className="px-4 py-2.5 text-right">
                   {isEditing ? (
                     <input
                       type="number"
@@ -112,7 +113,7 @@ export function PanTable({
                       onChange={(e) => setValue(c.intake, e.target.value)}
                       aria-label={`PAN for ${c.label}, joined ${formatYear(c.intake)}`}
                       placeholder="—"
-                      className="h-9 w-full min-w-16 rounded-md border border-slate-200 bg-white px-2 text-center text-sm tabular-nums text-slate-900 focus:border-[#33295e] focus:outline-none focus:ring-2 focus:ring-[#33295e]/20"
+                      className="h-9 w-24 rounded-md border border-slate-200 bg-white px-2 text-right text-sm tabular-nums text-slate-900 focus:border-[#33295e] focus:outline-none focus:ring-2 focus:ring-[#33295e]/20"
                     />
                   ) : (
                     <span className={`tabular-nums ${c.value === undefined ? "text-slate-400" : "font-medium text-slate-900"}`}>
@@ -120,14 +121,21 @@ export function PanTable({
                     </span>
                   )}
                 </td>
-              ))}
-              <td className="bg-slate-50 px-3 py-3">
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="border-t-2 border-slate-200 bg-slate-50">
+              <th scope="row" className="px-4 py-3 text-left font-semibold text-slate-900">
+                Total
+              </th>
+              <td className="px-4 py-3 text-right">
                 <span className={`tabular-nums ${entered.length ? "font-semibold text-slate-900" : "text-slate-400"}`}>
                   {entered.length ? total : "—"}
                 </span>
               </td>
             </tr>
-          </tbody>
+          </tfoot>
         </table>
       </div>
     </section>
