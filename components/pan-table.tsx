@@ -66,7 +66,7 @@ export function PanTable({
 
   return (
     <section aria-labelledby="pan-heading">
-      <h3 id="pan-heading" className="mb-3 text-sm font-semibold text-slate-900">
+      <h3 id="pan-heading" className="mb-1 text-xs font-normal text-slate-500">
         Published Admission Number (PAN)
       </h3>
 
