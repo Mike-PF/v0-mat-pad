@@ -65,14 +65,10 @@ export function PanTable({
   }
 
   return (
-    <section aria-labelledby="pan-heading" className="border-t border-slate-200 pt-6">
-      <h3 id="pan-heading" className="mb-1 text-base font-semibold text-slate-900">
+    <section aria-labelledby="pan-heading">
+      <h3 id="pan-heading" className="mb-3 text-sm font-semibold text-slate-900">
         Published Admission Number (PAN)
       </h3>
-      <p className="mb-4 text-sm leading-relaxed text-slate-600 text-pretty">
-        Academic year {formatYear(currentStart)}. Each year group shows the PAN its pupils were admitted under, and
-        moves up a year every September.
-      </p>
 
       {!isEditing && entered.length === 0 && (
         <p className="mb-4 flex items-center gap-2 text-sm text-amber-700">
