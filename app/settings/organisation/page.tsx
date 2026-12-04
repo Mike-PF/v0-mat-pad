@@ -37,6 +37,8 @@ import {
   FileText
 } from "lucide-react"
 
+import { PanTable, type PanByIntake } from "@/components/pan-table"
+
 function formatFileSize(bytes?: number) {
   if (!bytes) return ""
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`
@@ -76,7 +78,7 @@ interface SchoolData {
   diocese?: string
   nurseryProvision?: string
   sixthFormProvision?: string
-  schoolPan?: string
+  panByIntake?: PanByIntake
 }
 
 interface MATData {
@@ -140,6 +142,7 @@ const initialMATs: MATData[] = [
         abbreviation: "ECP",
         headTeacher: "Mrs. Helen Brown",
         phase: "Primary",
+        panByIntake: { "2026": 30, "2025": 30, "2024": 30, "2023": 28, "2022": 28, "2021": 28, "2020": 25 },
         address: "Church Road, Liverpool, L3 3CC",
         phone: "0151 345 6789",
         email: "office@emmaus.org",
@@ -510,7 +513,7 @@ export default function OrganisationPage() {
           <TopNavigation />
         </div>
 
-        <div className="flex-1 px-4 pb-6 overflow-hidden">
+        <div className="flex-1 min-h-0 px-4 pb-6 overflow-y-auto">
           <Card>
             {/* Picker Header */}
             <div className="p-4 border-b flex items-center justify-between">
@@ -885,7 +888,7 @@ export default function OrganisationPage() {
             )}
 
             {/* Content */}
-            <CardContent className="flex-1 overflow-auto p-6">
+                <CardContent className="flex-1 p-6">
                 <div className="max-w-3xl">
                   {/* Subscription Tab */}
                   {settingsTab === "subscription" && (
@@ -1284,15 +1287,6 @@ export default function OrganisationPage() {
                                   </SelectContent>
                                 </Select>
                               </div>
-                              <div>
-                                <label className="text-xs text-slate-500 block mb-1">School PAN</label>
-                                <Input
-                                  value={(editingItem as SchoolData).schoolPan ?? ""}
-                                  onChange={(e) => setEditingItem({ ...editingItem, schoolPan: e.target.value })}
-                                  placeholder="e.g. 1080"
-                                  className="h-9"
-                                />
-                              </div>
                             </>
                           ) : (
                             <div className="col-span-2">
@@ -1423,10 +1417,6 @@ export default function OrganisationPage() {
                                 <span className="text-xs text-slate-500">Sixth Form Provision</span>
                                 <p className="text-sm text-slate-900">{(selectedData as SchoolData).sixthFormProvision ?? "—"}</p>
                               </div>
-                              <div>
-                                <span className="text-xs text-slate-500">School PAN</span>
-                                <p className="text-sm text-slate-900">{(selectedData as SchoolData).schoolPan ?? "—"}</p>
-                              </div>
                             </>
                           ) : (
                             <div className="col-span-2">
@@ -1468,6 +1458,22 @@ export default function OrganisationPage() {
                             </p>
                           </div>
                         </div>
+                      )}
+
+                      {"urn" in selectedData && (
+                        <PanTable
+                          phase={(isEditing && editingItem ? (editingItem as SchoolData) : (selectedData as SchoolData)).phase}
+                          sixthFormProvision={
+                            (isEditing && editingItem ? (editingItem as SchoolData) : (selectedData as SchoolData))
+                              .sixthFormProvision
+                          }
+                          values={
+                            (isEditing && editingItem ? (editingItem as SchoolData) : (selectedData as SchoolData))
+                              .panByIntake
+                          }
+                          isEditing={isEditing && !!editingItem}
+                          onChange={(panByIntake) => editingItem && setEditingItem({ ...editingItem, panByIntake })}
+                        />
                       )}
 
                       {/* Parent MAT for standalone school selected from dropdown */}
